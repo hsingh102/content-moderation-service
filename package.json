@@ -1,19 +1,22 @@
 {
-    "name": "content-moderation-service",
-    "version": "1.0.0",
-    "description": "API service for content moderation and user management",
-    "main": "dist/server.js",
-    "scripts": {
-        "start": "ts-node src/server.ts",
-        "build": "tsc"
-    },
-    "dependencies": {
-        "express": "^5.1.0"
-    },
-    "devDependencies": {
-        "@types/express": "^5.0.4",
-        "@types/node": "^22.18.12",
-        "ts-node": "^10.9.2",
-        "typescript": "^5.9.3"
-    }
+  "name": "content-moderation-service",
+  "version": "1.0.0",
+  "description": "API service for content moderation and user management",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "ts-node src/server.ts",
+    "build": "tsc",
+    "build:docs": "redocly build-docs openapi/public-openapi.yaml --output docs/index.html",
+    "generate:openapi": "node scripts/generate-public-openapi.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^1.34.5",
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.24",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
 }
