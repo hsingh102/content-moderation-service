@@ -1,0 +1,116 @@
+openapi: 3.0.3
+info:
+  title: Content Moderation API - Public Documentation
+  version: 1.0.0
+  description: >
+    Public-facing documentation for external developers.
+    Includes only public endpoints for retrieving posts and user profiles.
+servers:
+  - url: https://api.example.com/api/v1/moderation
+    description: Production API Server
+  - url: http://localhost:3000/api/v1/moderation
+    description: Local development
+
+tags:
+  - name: Public
+
+paths:
+  /post/{id}:
+    get:
+      tags: [Public]
+      summary: Retrieve a post by ID
+      description: Get details of a specific post.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostResponse'
+              examples:
+                sample:
+                  value:
+                    message: Post retrieved successfully
+                    data:
+                      id: "12345"
+                      content: "Sample post content here..."
+                      author: "user_987"
+                      isFlagged: false
+                      createdAt: "2023-10-01T12:34:56Z"
+                      updatedAt: "2023-10-02T08:00:00Z"
+
+  /user/{id}/profile:
+    get:
+      tags: [Public]
+      summary: Retrieve a user profile
+      description: Get public user profile information.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfileResponse'
+              examples:
+                sample:
+                  value:
+                    message: User profile retrieved successfully
+                    data:
+                      id: "user_987"
+                      username: "sampleUser123"
+                      bio: "This is a sample bio for the user profile."
+                      joinedAt: "2023-01-15T09:00:00Z"
+                      postsCount: 45
+                      isFlagged: false
+
+components:
+  schemas:
+    Post:
+      type: object
+      properties:
+        id: { type: string }
+        content: { type: string }
+        author: { type: string }
+        isFlagged: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+      required: [id, content, author, createdAt, updatedAt]
+
+    UserProfile:
+      type: object
+      properties:
+        id: { type: string }
+        username: { type: string }
+        bio: { type: string }
+        isFlagged: { type: boolean }
+        joinedAt: { type: string, format: date-time }
+        postsCount: { type: integer }
+      required: [id, username, joinedAt, postsCount]
+
+    PostResponse:
+      type: object
+      properties:
+        message: { type: string }
+        data:
+          $ref: '#/components/schemas/Post'
+      required: [message, data]
+
+    UserProfileResponse:
+      type: object
+      properties:
+        message: { type: string }
+        data:
+          $ref: '#/components/schemas/UserProfile'
+      required: [message, data]
